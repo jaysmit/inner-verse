@@ -28,3 +28,4 @@ AI-powered poetry generation app.
 
 ## Notes
 - 2026-08-26: Deployed to Vercel. Added Anthropic API key. Connected GitHub for auto-deploy.
+- 2026-08-26: Redesigned landing page with spiritual/alive feel - floating orbs, breathing rings, glowing buttons, animated text.

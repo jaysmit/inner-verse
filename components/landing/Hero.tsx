@@ -5,18 +5,19 @@ import { Button } from "@/components/ui/Button";
 import { siteConfig } from "@/config/site";
 import { trackEvent, getAnonymousToken } from "@/lib/analytics";
 import { useEffect, useState } from "react";
+import { StarField } from "./StarField";
 
 function FloatingOrb({ delay, size, x, y }: { delay: number; size: number; x: number; y: number }) {
   return (
     <div
-      className="absolute rounded-full bg-gradient-to-br from-accent/30 to-purple-500/20 blur-xl animate-float pointer-events-none"
+      className="absolute rounded-full bg-gradient-to-br from-accent/20 to-purple-500/10 blur-2xl animate-float pointer-events-none"
       style={{
         width: size,
         height: size,
         left: `${x}%`,
         top: `${y}%`,
         animationDelay: `${delay}s`,
-        animationDuration: `${8 + delay}s`,
+        animationDuration: `${12 + delay}s`,
       }}
     />
   );
@@ -49,13 +50,16 @@ export function Hero() {
 
   return (
     <div className="flex flex-col relative overflow-hidden">
-      {/* Animated background elements */}
+      {/* Star field background */}
+      <StarField />
+
+      {/* Soft floating orbs */}
       <div className="fixed inset-0 pointer-events-none">
-        <FloatingOrb delay={0} size={300} x={10} y={20} />
-        <FloatingOrb delay={2} size={200} x={80} y={60} />
-        <FloatingOrb delay={4} size={250} x={60} y={10} />
-        <FloatingOrb delay={1} size={180} x={20} y={70} />
-        <FloatingOrb delay={3} size={220} x={90} y={30} />
+        <FloatingOrb delay={0} size={400} x={5} y={15} />
+        <FloatingOrb delay={3} size={300} x={75} y={55} />
+        <FloatingOrb delay={5} size={350} x={55} y={5} />
+        <FloatingOrb delay={2} size={250} x={15} y={65} />
+        <FloatingOrb delay={4} size={280} x={85} y={25} />
       </div>
 
       {/* Hero Section */}
